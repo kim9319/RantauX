@@ -1,0 +1,459 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0A3D31;
+  --color-navy-elevated: #115243;
+  --color-paper: #EEFBF5;
+  --color-yellow: #F5C400;
+  --color-red: #B4182D;
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  font-family: var(--font-sans);
+  background-color: #EEFBF5;
+  color: #0A3D31;
+  scroll-padding-top: 96px;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Documentary 35mm editorial film grade + vivid hover transformation */
+.doc-photo {
+  filter: contrast(1.06) saturate(0.74) sepia(0.12) brightness(0.97);
+  transition:
+    transform 0.65s var(--ease-out-expo),
+    filter 0.45s ease;
+}
+
+.photo-card:hover .doc-photo,
+.photo-card:focus-within .doc-photo,
+.photo-zoom-wrap:hover .doc-photo {
+  filter: contrast(1.05) saturate(1.1) sepia(0) brightness(1.03);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .photo-card:hover .doc-photo,
+  .photo-card:focus-within .doc-photo,
+  .photo-zoom-wrap:hover .doc-photo {
+    transform: scale(1.075) translateY(-2px);
+  }
+}
+
+/* Diagonal warm light-sheen sweep across card images on hover */
+.photo-sheen {
+  position: relative;
+  overflow: hidden;
+}
+.photo-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(245, 196, 0, 0.22) 46%,
+    rgba(255, 255, 255, 0.32) 52%,
+    transparent 76%
+  );
+  transform: translateX(-125%);
+  pointer-events: none;
+  z-index: 10;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .photo-card:hover .photo-sheen::after,
+  .photo-zoom-wrap:hover .photo-sheen::after {
+    transform: translateX(125%);
+    transition: transform 0.78s var(--ease-out-expo);
+  }
+}
+
+/* Animated viewfinder L-brackets inside photo frames on hover */
+.viewfinder-frame {
+  position: absolute;
+  inset: 10px;
+  pointer-events: none;
+  z-index: 12;
+  opacity: 0;
+  transform: scale(0.94);
+  transition:
+    opacity 0.28s ease,
+    transform 0.34s var(--ease-out-expo);
+}
+.photo-card:hover .viewfinder-frame,
+.photo-card:focus-within .viewfinder-frame,
+.photo-zoom-wrap:hover .viewfinder-frame {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.viewfinder-frame::before,
+.viewfinder-frame::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: #F5C400;
+  border-style: solid;
+}
+.viewfinder-frame::before {
+  top: 0;
+  left: 0;
+  border-width: 2px 0 0 2px;
+}
+.viewfinder-frame::after {
+  bottom: 0;
+  right: 0;
+  border-width: 0 2px 2px 0;
+}
+
+/* Curtain clip-path reveal for secondary hover image thumbnails */
+.hover-photo-reveal {
+  clip-path: inset(0 0 0 100%);
+  transition: clip-path 0.45s var(--ease-out-expo);
+}
+.group:hover .hover-photo-reveal,
+.group:focus-within .hover-photo-reveal {
+  clip-path: inset(0 0 0 0%);
+}
+
+/* Clean horizontal tab/timeline scroller without thick OS scrollbar */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Subtle songket-inspired dot lattice on soft mint canvas */
+.bg-songket-dots {
+  background-color: #EEFBF5;
+  background-image: radial-gradient(rgba(10, 61, 49, 0.09) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Subtle songket diamond hairline pattern on dark mint */
+.bg-songket-dark {
+  background-color: #0A3D31;
+  background-image: radial-gradient(rgba(238, 251, 245, 0.09) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* ==========================================================================
+   Tactile Button, Box & Item Micro-Animations (Compositor-first)
+   ========================================================================== */
+
+/* Nav link animated underline sweep */
+.nav-link-sweep {
+  position: relative;
+}
+.nav-link-sweep::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: #F5C400;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.26s var(--ease-out-expo);
+}
+.nav-link-sweep:hover::after,
+.nav-link-sweep:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Tactile buttons: architectural offset shadow + crisp press snap */
+.btn-tactile-yellow,
+.btn-tactile-navy,
+.btn-tactile-outline-dark,
+.btn-tactile-outline-light {
+  position: relative;
+  transition:
+    transform 0.2s var(--ease-out-expo),
+    box-shadow 0.2s var(--ease-out-expo),
+    background-color 0.18s ease,
+    color 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.btn-tactile-yellow:hover {
+  box-shadow: 3px 3px 0 0 #B4182D;
+}
+.btn-tactile-navy:hover {
+  box-shadow: 3px 3px 0 0 #F5C400;
+}
+.btn-tactile-outline-dark:hover {
+  box-shadow: 3px 3px 0 0 #F5C400;
+}
+.btn-tactile-outline-light:hover {
+  box-shadow: 3px 3px 0 0 #0A3D31;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn-tactile-yellow:hover,
+  .btn-tactile-navy:hover,
+  .btn-tactile-outline-dark:hover,
+  .btn-tactile-outline-light:hover {
+    transform: translate(-1.5px, -1.5px);
+  }
+  .btn-tactile-yellow:active,
+  .btn-tactile-navy:active,
+  .btn-tactile-outline-dark:active,
+  .btn-tactile-outline-light:active {
+    transform: translate(1px, 1px);
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+/* Directional arrow icon micro-glide inside buttons */
+.btn-icon-right,
+.btn-icon-diag {
+  transition: transform 0.22s var(--ease-out-expo);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(a, button):hover .btn-icon-right {
+    transform: translateX(4px);
+  }
+  :is(a, button):hover .btn-icon-diag {
+    transform: translate(3px, -3px);
+  }
+}
+
+/* Wau logo hover float */
+.wau-brand-mark {
+  transition: transform 0.35s var(--ease-out-expo);
+}
+@media (prefers-reduced-motion: no-preference) {
+  a:hover .wau-brand-mark {
+    transform: translateY(-2px) rotate(-7deg);
+  }
+}
+
+/* Architectural interactive boxes (Values, Get Involved, Stat tiles, Milestone cards) */
+.box-interactive {
+  position: relative;
+  transition:
+    transform 0.28s var(--ease-out-expo),
+    box-shadow 0.28s var(--ease-out-expo),
+    border-color 0.22s ease,
+    background-color 0.22s ease,
+    opacity 0.25s ease;
+}
+.box-interactive::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background: #B4182D;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.34s var(--ease-out-expo);
+  pointer-events: none;
+  z-index: 15;
+}
+.box-interactive-dark::before {
+  background: #F5C400;
+}
+.box-interactive:hover::before,
+.box-interactive:focus-within::before {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .box-interactive:hover {
+    transform: translateY(-4px);
+    box-shadow: 5px 5px 0 0 rgba(10, 61, 49, 0.14);
+  }
+  .box-interactive-dark:hover {
+    transform: translateY(-4px);
+    box-shadow: 5px 5px 0 0 rgba(245, 196, 0, 0.38);
+  }
+}
+
+/* Ruled ledger rows (Key facts, Commitments, Programme, Tickets) */
+.row-interactive {
+  position: relative;
+  transition: background-color 0.2s ease, padding-left 0.24s var(--ease-out-expo);
+}
+.row-interactive::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 18%;
+  bottom: 18%;
+  width: 3px;
+  background-color: #B4182D;
+  transform: scaleY(0);
+  transform-origin: center;
+  transition: transform 0.22s var(--ease-out-expo);
+}
+.row-interactive-dark::before {
+  background-color: #F5C400;
+}
+.row-interactive:hover::before,
+.row-interactive:focus-within::before {
+  transform: scaleY(1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .row-interactive:hover {
+    padding-left: 0.65rem;
+  }
+}
+
+/* Tab & panel content reveal */
+@keyframes panelReveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.panel-reveal {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: panelReveal 0.32s var(--ease-out-expo) both;
+  }
+}
+
+/* Subtle radar pulse for active UK chapter & map pin */
+@keyframes pinPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 0.2;
+  }
+}
+
+.pin-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: pinPulse 2.2s ease-in-out infinite;
+  }
+}
+
+/* Slow ambient rotation on hero decorative songket diamond */
+@keyframes slowDiamondFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(3deg);
+  }
+}
+.hero-diamond-float {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: slowDiamondFloat 9s ease-in-out infinite;
+  }
+}
+
+/* Accessible focus outlines */
+:focus-visible {
+  outline: 2px solid #F5C400;
+  outline-offset: 2px;
+}
+
+.focus-navy :focus-visible,
+.bg-paper :focus-visible,
+.bg-songket-dots :focus-visible {
+  outline-color: #0A3D31;
+}
+
+/* Preserve hidden="until-found" while respecting boolean hidden */
+[hidden]:not([hidden="until-found"]) {
+  display: none !important;
+}
+
+/* Native <dialog> top-layer scroll containment + discrete entry animation */
+dialog:modal {
+  overscroll-behavior: contain;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition:
+    opacity 0.22s var(--ease-out-expo),
+    transform 0.22s var(--ease-out-expo),
+    display 0.22s allow-discrete,
+    overlay 0.22s allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @starting-style {
+    dialog:modal {
+      opacity: 0;
+      transform: translateY(10px) scale(0.98);
+    }
+  }
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(10, 61, 49, 0.65);
+  transition:
+    background-color 0.22s ease,
+    display 0.22s allow-discrete,
+    overlay 0.22s allow-discrete;
+}
+
+/* Form validation after interaction */
+:is(input, select, textarea):is(:user-invalid, .user-invalid-fallback) {
+  border-color: #B4182D;
+  background-color: rgba(180, 24, 45, 0.04);
+}
+
+.field:has(:is(input, select, textarea):is(:user-invalid, .user-invalid-fallback)) .error-msg {
+  display: flex;
+}
+
+:is(input, select, textarea):user-valid {
+  border-color: #0A3D31;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Marching dashes on the active chapter route */
+@keyframes routeDash { to { stroke-dashoffset: -22; } }
+.route-dash {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: routeDash 1.2s linear infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #about svg g, #about figure { transition: none !important; }
+}
